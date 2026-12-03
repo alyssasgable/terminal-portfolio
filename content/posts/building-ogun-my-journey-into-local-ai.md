@@ -20,7 +20,7 @@ links:
     url: https://canirun.ai/
   - label: Guide to Running AI Models Locally by Payam Hoseini
     url: https://dev.to/payamhn/complete-guide-to-run-ai-models-locally-even-on-mid-tier-laptop-212p
-cover_image: /images/journal/IMG_8734.jpeg
+cover_image: /images/journal/IMG_8972.jpeg
 video_url: ''
 ---
 
@@ -94,7 +94,7 @@ The idea is simple:
 - Allow me to review and approve changes before they're written.
 - Keep newly created notes private by default.
 
-I don't want an AI assistant silently rewriting my documentation or making decisions about what information should be preserved. I want it to help me manage my knowledge while keeping me in control.
+![](/images/journal/IMG_8977.jpeg)
 
 ### Connecting AI to my infrastructure
 
@@ -109,6 +109,8 @@ I want to be able to ask questions about my infrastructure without immediately g
 This is an important distinction for me. Automation should make systems easier to manage, but it shouldn't remove the safeguards that protect them.
 
 ### Integrating AI into my desktop
+
+![](/images/journal/IMG_0407.jpeg)
 
 I also want OGUN to feel like part of my everyday computing environment rather than another application I have to remember to open.
 
