@@ -17,7 +17,7 @@ links:
     url: https://docs.derivative.ca/Learn_TouchDesigner
   - label: Derivative User Guide
     url: https://derivative.ca/UserGuide
-cover_image: /images/journal/IMG_8836.jpeg
+cover_image: /images/journal/IMG_8994.jpeg
 video_url: ''
 ---
 
