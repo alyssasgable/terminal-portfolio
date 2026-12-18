@@ -24,21 +24,20 @@ So I built [kennethzakee.art](https://kennethzakee.art/).
 
 ![](/images/journal/IMG_9070.jpeg)
 
+![](/images/journal/IMG_9072.jpeg)
+
 I wanted the site to feel personal to his work, but I also wanted Kenneth to be able to manage it himself. 
 
 I built the frontend with HTML, CSS, and JavaScript, then integrated [Sveltia CMS](https://sveltiacms.app/) with GitHub so he can add artwork and update products without editing code.
 
 Products can include multiple photos, descriptions, pricing, and payment links. I also added authentication using Sveltia CMS Additions and Cloudflare Workers, giving authorized users access to a private studio dashboard.
 
-### The stack
+![](/images/journal/IMG_9071.jpeg)
 
-| Technology | Purpose |
+|  |  |
 | --- | --- |
-| HTML, CSS, JavaScript | Website frontend |
-| Sveltia CMS | Content management |
-| GitHub | Content storage |
-| Cloudflare Workers | Authentication |
-| GitHub Pages | Hosting |
+|  |
+|  |
 
 The best part? I was able to put it all together for under $10 in initial costs, including the domain.
 
