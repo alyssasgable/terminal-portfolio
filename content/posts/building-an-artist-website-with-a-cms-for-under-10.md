@@ -10,7 +10,7 @@ tools:
 links:
   - label: Sveltia CMS
     url: https://sveltiacms.app/
-cover_image: /images/journal/IMG_9070.jpeg
+cover_image: /images/journal/IMG_9079.webp
 video_url: ''
 ---
 
