@@ -12,6 +12,8 @@ tools:
 links:
   - label: Sveltia CMS
     url: https://sveltiacms.app/
+  - label: Cloudfare Pages
+    url: https://www.cloudflare.com/products/pages/
 cover_image: /images/journal/IMG_9079.webp
 video_url: ''
 ---
