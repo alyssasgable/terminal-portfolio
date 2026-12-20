@@ -7,6 +7,8 @@ excerpt: A personal project inspired by an artist whose work and creative spirit
 tools:
   - Sveltia CMS
   - Github
+  - Cloudfare workers
+  - NPM
 links:
   - label: Sveltia CMS
     url: https://sveltiacms.app/
@@ -22,7 +24,7 @@ One thing I especially appreciate about Kenneth's work is how he finds ways to r
 
 So I built [kennethzakee.art](https://kennethzakee.art/).
 
-![](/images/journal/IMG_9070.jpeg)
+![](/images/journal/IMG_9080.jpeg)
 
 ![](/images/journal/IMG_9072.jpeg)
 
@@ -36,8 +38,8 @@ Products can include multiple photos, descriptions, pricing, and payment links. 
 
 |  |  |
 | --- | --- |
-|  |
-|  |
+|  |  |
+|  |  |
 
 The best part? I was able to put it all together for under $10 in initial costs, including the domain.
 
