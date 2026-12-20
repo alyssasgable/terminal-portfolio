@@ -9,6 +9,7 @@ tools:
   - Github
   - Cloudfare workers
   - NPM
+  - Namcheap
 links:
   - label: Sveltia CMS
     url: https://sveltiacms.app/
