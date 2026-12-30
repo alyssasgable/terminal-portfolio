@@ -27,6 +27,9 @@ jobs:
       - name: Build portfolio
         run: bun run build
 
+      - name: Check Wrangler version
+        run: bunx wrangler --version
+
       - name: Deploy to Cloudflare
         run: bunx wrangler deploy --config wrangler.jsonc
         env:
