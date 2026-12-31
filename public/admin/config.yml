@@ -82,3 +82,32 @@ collections:
       - label: Article Content
         name: body
         widget: richtext
+
+  - name: visuals
+    label: Visuals
+    label_singular: Visual
+    folder: content/visuals
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    fields:
+      - label: Title
+        name: title
+        widget: string
+
+      - label: Date
+        name: date
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+
+      - label: Description
+        name: description
+        widget: text
+        required: false
+
+      - label: TikTok or YouTube URL
+        name: video_url
+        widget: string

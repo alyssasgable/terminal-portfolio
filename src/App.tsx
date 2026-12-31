@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import Blog from "./pages/Blog";
 import FixMyTech from "./pages/FixMyTech";
 import NotFound from "./pages/NotFound";
+import Visuals from "./pages/Visuals";
 
 const queryClient = new QueryClient();
 
@@ -20,6 +21,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<Blog />} />
+          <Route path="/visuals" element={<Visuals />} />
           <Route path="/fix-my-tech" element={<FixMyTech />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

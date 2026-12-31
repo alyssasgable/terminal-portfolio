@@ -39,7 +39,14 @@ const Index = () => {
       <CalBookingButtons />
 
       {/* Live journal shortcut */}
-      <div className="relative z-20 flex justify-end px-6 pt-3">
+      <div className="relative z-20 flex justify-end gap-3 px-6 pt-3">
+        <a
+          href="/visuals"
+          className="inline-flex items-center gap-3 rounded-full border border-green-500/50 bg-black/90 px-5 py-3 text-xs font-bold tracking-widest text-green-300 shadow-lg shadow-green-950/40 transition hover:border-green-300 hover:bg-green-950/40"
+        >
+          VISUALS
+          <span className="text-green-600">↗</span>
+        </a>
         <a
           href="/blog"
           className="inline-flex items-center gap-3 rounded-full border border-green-500/50 bg-black/90 px-5 py-3 text-xs font-bold tracking-widest text-green-300 shadow-lg shadow-green-950/40 transition hover:border-green-300 hover:bg-green-950/40"
