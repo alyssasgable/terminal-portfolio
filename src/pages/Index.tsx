@@ -1,11 +1,10 @@
-
-import React, { useState, useEffect } from 'react';
-import { Terminal } from '@/components/Terminal';
-import { PortfolioPopup } from '@/components/PortfolioPopup';
-import { ExperiencePopup } from '@/components/ExperiencePopup';
-import { GlitchText } from '@/components/GlitchText';
-import { TypeWriter } from '@/components/TypeWriter';
-import CalBookingButtons from '@/components/CalBookingButtons';
+import React, { useState, useEffect } from "react";
+import { Terminal } from "@/components/Terminal";
+import { PortfolioPopup } from "@/components/PortfolioPopup";
+import { ExperiencePopup } from "@/components/ExperiencePopup";
+import { GlitchText } from "@/components/GlitchText";
+import { TypeWriter } from "@/components/TypeWriter";
+import CalBookingButtons from "@/components/CalBookingButtons";
 
 const Index = () => {
   const [showPortfolio, setShowPortfolio] = useState(false);
@@ -19,22 +18,24 @@ const Index = () => {
 
   return (
     <div
-  className="min-h-screen bg-black text-green-400 font-mono overflow-hidden relative"
-  style={{
-    minHeight: '100dvh',
-    backgroundColor: '#000000',
-  }}
-  >
+      className="min-h-screen bg-black text-green-400 font-mono overflow-hidden relative"
+      style={{
+        minHeight: "100dvh",
+        backgroundColor: "#000000",
+      }}
+    >
       {/* Animated background grid */}
       <div className="absolute inset-0 opacity-20">
         <div className="absolute inset-0 bg-gradient-to-br from-green-900/20 to-blue-900/20" />
-        <div className="absolute inset-0" style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, rgba(34, 197, 94, 0.3) 1px, transparent 0)`,
-          backgroundSize: '20px 20px',
-          animation: 'pulse 4s ease-in-out infinite alternate'
-        }} />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(34, 197, 94, 0.3) 1px, transparent 0)`,
+            backgroundSize: "20px 20px",
+            animation: "pulse 4s ease-in-out infinite alternate",
+          }}
+        />
       </div>
-
 
       <CalBookingButtons />
 
@@ -44,6 +45,7 @@ const Index = () => {
           href="/visuals"
           className="inline-flex items-center gap-3 rounded-full border border-green-500/50 bg-black/90 px-5 py-3 text-xs font-bold tracking-widest text-green-300 shadow-lg shadow-green-950/40 transition hover:border-green-300 hover:bg-green-950/40"
         >
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
           VISUALS
           <span className="text-green-600">↗</span>
         </a>
@@ -52,23 +54,22 @@ const Index = () => {
           className="inline-flex items-center gap-3 rounded-full border border-green-500/50 bg-black/90 px-5 py-3 text-xs font-bold tracking-widest text-green-300 shadow-lg shadow-green-950/40 transition hover:border-green-300 hover:bg-green-950/40"
         >
           <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400" />
           </span>
           LIVE JOURNAL
           <span className="text-green-600">↗</span>
         </a>
       </div>
-  
+
       {/* Main content */}
       <div className="relative z-10 p-6">
         {/* Header */}
         <div className="mb-8">
-          <GlitchText 
-            text="ALYSSA GABLE" 
+          <GlitchText
+            text="ALYSSA GABLE"
             className="text-4xl md:text-6xl font-bold mb-2"
           />
-          <TypeWriter 
+          <TypeWriter
             text="Creative Technologist | Automation & Web Dev Tech Consultant "
             className="text-lg md:text-xl text-green-300"
             delay={2000}
@@ -77,7 +78,7 @@ const Index = () => {
 
         {/* Terminal component */}
         <div className="max-w-4xl mx-auto">
-          <Terminal 
+          <Terminal
             onPortfolioCommand={() => setShowPortfolio(true)}
             onExperienceCommand={() => setShowExperience(true)}
             ready={terminalReady}
@@ -94,21 +95,21 @@ const Index = () => {
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
                 animation: `float ${3 + Math.random() * 4}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 2}s`
+                animationDelay: `${Math.random() * 2}s`,
               }}
             />
           ))}
         </div>
-	</div>
-      
+      </div>
+
       {/* Portfolio popup */}
-      <PortfolioPopup 
+      <PortfolioPopup
         isOpen={showPortfolio}
         onClose={() => setShowPortfolio(false)}
       />
 
       {/* Experience popup */}
-      <ExperiencePopup 
+      <ExperiencePopup
         isOpen={showExperience}
         onClose={() => setShowExperience(false)}
       />
