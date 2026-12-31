@@ -49,14 +49,14 @@ const Index = () => {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-400" />
           </span>
-          VISUALS
+          LIVE VISUALS
           <span className="text-green-600">↗</span>
         </a>
         <a
           href="/blog"
           className="inline-flex items-center gap-3 rounded-full border border-green-500/50 bg-black/90 px-5 py-3 text-xs font-bold tracking-widest text-green-300 shadow-lg shadow-green-950/40 transition hover:border-green-300 hover:bg-green-950/40"
         >
-          LIVE JOURNAL
+          JOURNAL
           <span className="text-green-600">↗</span>
         </a>
       </div>

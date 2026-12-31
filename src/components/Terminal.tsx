@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronRight, Minimize2, X } from 'lucide-react';
+import { TypeWriter } from './TypeWriter';
 
 interface TerminalProps {
   onPortfolioCommand: () => void;
@@ -10,6 +11,7 @@ interface TerminalProps {
 interface InfoPopup {
   title: string;
   lines: string[];
+  typewriter?: boolean;
 }
 
 export const Terminal: React.FC<TerminalProps> = ({
@@ -24,8 +26,8 @@ export const Terminal: React.FC<TerminalProps> = ({
   const [infoPopup, setInfoPopup] = useState<InfoPopup | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const showInfo = (title: string, lines: string[]) => {
-    setInfoPopup({ title, lines });
+  const showInfo = (title: string, lines: string[], typewriter = false) => {
+    setInfoPopup({ title, lines, typewriter });
   };
 
   const commands = {
@@ -48,7 +50,7 @@ export const Terminal: React.FC<TerminalProps> = ({
         'I enjoy turning ideas into things people can actually use, experience, and interact with.',
         '',
         "I'm exploring AV, interactive experiences, TouchDesigner, visual systems, and creative technology.",
-      ]);
+      ], true);
       return [];
     },
 
@@ -259,16 +261,24 @@ export const Terminal: React.FC<TerminalProps> = ({
 
             <div className="max-h-[70vh] overflow-y-auto p-5 sm:p-7">
               <div className="space-y-3 font-mono text-sm leading-relaxed text-green-300">
-                {infoPopup.lines.map((line, index) => (
-                  <p
-                    key={index}
-                    className={line === line.toUpperCase() && line.length > 0
-                      ? 'font-bold tracking-wider text-green-400'
-                      : ''}
-                  >
-                    {line || '\u00A0'}
-                  </p>
-                ))}
+                {infoPopup.typewriter ? (
+                  <TypeWriter
+                    text={infoPopup.lines.filter(Boolean).join('\n\n')}
+                    className="whitespace-pre-wrap"
+                    speed={20}
+                  />
+                ) : (
+                  infoPopup.lines.map((line, index) => (
+                    <p
+                      key={index}
+                      className={line === line.toUpperCase() && line.length > 0
+                        ? 'font-bold tracking-wider text-green-400'
+                        : ''}
+                    >
+                      {line || '\u00A0'}
+                    </p>
+                  ))
+                )}
               </div>
             </div>
 
