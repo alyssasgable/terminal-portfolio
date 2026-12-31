@@ -74,7 +74,7 @@ collections:
         widget: image
         required: false
 
-      - label: Video URL
+      - label: Vimeo URL
         name: video_url
         widget: string
         required: false
@@ -108,6 +108,7 @@ collections:
         widget: text
         required: false
 
-      - label: TikTok or YouTube URL
+      - label: Vimeo URL
         name: video_url
         widget: string
+        required: false

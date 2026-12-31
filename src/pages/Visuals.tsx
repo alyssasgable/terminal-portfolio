@@ -1,42 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ExternalLink } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { visuals } from "../data/visuals";
-
-function getEmbedUrl(videoUrl: string): string | null {
-  try {
-    const url = new URL(videoUrl);
-    const hostname = url.hostname.toLowerCase();
-
-    if (hostname === "youtu.be" || hostname.endsWith(".youtube.com") || hostname === "youtube.com") {
-      const videoId =
-        hostname === "youtu.be"
-          ? url.pathname.slice(1).split("/")[0]
-          : url.searchParams.get("v") ||
-            url.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)?.[1];
-
-      return videoId && /^[\w-]{11}$/.test(videoId)
-        ? `https://www.youtube.com/embed/${videoId}`
-        : null;
-    }
-
-    if (hostname === "tiktok.com" || hostname.endsWith(".tiktok.com")) {
-      const videoId = url.pathname.match(/\/video\/(\d+)/)?.[1];
-      return videoId
-        ? `https://www.tiktok.com/player/v1/${videoId}?controls=1&description=0&music_info=0`
-        : null;
-    }
-  } catch {
-    return null;
-  }
-
-  return null;
-}
+import { getVimeoEmbedUrl } from "../lib/vimeo";
 
 function Visuals() {
   const [activeIndex, setActiveIndex] = useState(0);
   const visual = visuals[activeIndex];
-  const embedUrl = visual ? getEmbedUrl(visual.videoUrl) : null;
+  const embedUrl = visual ? getVimeoEmbedUrl(visual.videoUrl) : null;
 
   const showPrevious = () =>
     setActiveIndex((index) => Math.max(0, index - 1));
@@ -76,7 +47,7 @@ function Visuals() {
         <div className="absolute inset-0 flex items-center justify-center px-8 text-center">
           <p className="max-w-md rounded-xl border border-green-900 bg-black/90 p-6 text-sm leading-7 text-green-500">
             {visual
-              ? "VIDEO URL UNAVAILABLE // Add a valid TikTok or YouTube video URL in Sveltia CMS."
+              ? "VIDEO URL UNAVAILABLE // Add a valid Vimeo URL in Sveltia CMS."
               : "NO VISUALS YET // Add a video in Sveltia CMS to get started."}
           </p>
         </div>
@@ -90,14 +61,7 @@ function Visuals() {
           <ArrowLeft size={14} aria-hidden="true" />
           HOME
         </Link>
-        <div className="flex items-center gap-3">
-          <a
-            href="/admin/#/collections/visuals"
-            className="inline-flex items-center gap-2 rounded-full border border-green-800/80 bg-black/70 px-4 py-2.5 text-xs tracking-widest text-green-400 transition hover:border-green-400 hover:text-green-100"
-          >
-            EDIT VISUALS
-            <ExternalLink size={13} aria-hidden="true" />
-          </a>
+        <div>
           <span className="hidden rounded-full border border-green-900/80 bg-black/70 px-4 py-2.5 text-xs tracking-widest text-green-600 sm:inline">
             {visuals.length
               ? `${String(activeIndex + 1).padStart(2, "0")} / ${String(visuals.length).padStart(2, "0")}`

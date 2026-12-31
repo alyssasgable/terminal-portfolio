@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import { journalPosts } from "../data/journal";
+import { getVimeoEmbedUrl } from "../lib/vimeo";
 
 function formatDate(value: string) {
   if (!value) return "";
@@ -21,28 +22,14 @@ function formatDate(value: string) {
 
 function VideoEmbed({ url }: { url: string }) {
   if (!url) return null;
+  const embedUrl = getVimeoEmbedUrl(url);
 
-  const getYouTubeId = (value: string) => {
-    const match = value.match(
-      /(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([^&?/]+)/
-    );
-    return match?.[1];
-  };
-
-  const getVimeoId = (value: string) => {
-    const match = value.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    return match?.[1];
-  };
-
-  const youtubeId = getYouTubeId(url);
-  const vimeoId = getVimeoId(url);
-
-  if (youtubeId) {
+  if (embedUrl) {
     return (
       <div className="aspect-video overflow-hidden rounded-xl border border-green-900">
         <iframe
           className="h-full w-full"
-          src={`https://www.youtube.com/embed/${youtubeId}`}
+          src={embedUrl}
           title="Journal video"
           allowFullScreen
           loading="lazy"
@@ -51,30 +38,7 @@ function VideoEmbed({ url }: { url: string }) {
     );
   }
 
-  if (vimeoId) {
-    return (
-      <div className="aspect-video overflow-hidden rounded-xl border border-green-900">
-        <iframe
-          className="h-full w-full"
-          src={`https://player.vimeo.com/video/${vimeoId}`}
-          title="Journal video"
-          allowFullScreen
-          loading="lazy"
-        />
-      </div>
-    );
-  }
-
-  return (
-    <video
-      className="w-full rounded-xl border border-green-900"
-      controls
-      preload="metadata"
-    >
-      <source src={url} type="video/mp4" />
-      Your browser does not support video playback.
-    </video>
-  );
+  return null;
 }
 
 function Blog() {
